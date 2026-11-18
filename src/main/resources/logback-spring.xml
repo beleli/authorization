@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- Mantém os defaults do Spring Boot (inclusive logging.pattern.console) -->
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+    <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+
+    <springProperty scope="context" name="APP_NAME" source="spring.application.name" defaultValue="authorization"/>
+    <springProperty scope="context" name="LOKI_URL" source="authorization.logging.loki.url"
+                    defaultValue="http://localhost:3100/loki/api/v1/push"/>
+
+    <springProfile name="local">
+        <appender name="LOKI" class="com.github.loki4j.logback.Loki4jAppender">
+            <http>
+                <url>${LOKI_URL}</url>
+            </http>
+            <format>
+                <!-- Labels de baixa cardinalidade; traceId/spanId ficam na mensagem -->
+                <label>
+                    <pattern>app=${APP_NAME},host=${HOSTNAME},level=%level</pattern>
+                    <readMarkers>true</readMarkers>
+                </label>
+                <message>
+                    <!-- Sem data: o Grafana já exibe o timestamp do evento enviado ao Loki.
+                         Cores ANSI no padrão do Spring Boot (renderizadas pelo painel de logs do Grafana);
+                         requer spring.output.ansi.enabled=always -->
+                    <pattern>%clr(%5p) %clr(${PID:-}){magenta} %clr(---){faint} %clr([%15.15thread]){faint} %clr([traceId:%32X{traceId} spanId:%16X{spanId}]){blue} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %msg%n%wEx</pattern>
+                </message>
+            </format>
+        </appender>
+
+        <root level="INFO">
+            <appender-ref ref="CONSOLE"/>
+            <appender-ref ref="LOKI"/>
+        </root>
+    </springProfile>
+
+    <springProfile name="!local">
+        <root level="INFO">
+            <appender-ref ref="CONSOLE"/>
+        </root>
+    </springProfile>
+</configuration>
+

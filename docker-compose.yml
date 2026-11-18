@@ -86,6 +86,19 @@ services:
     networks:
       - blitech-net
 
+  loki:
+    image: grafana/loki:3.3.2
+    container_name: authorization-loki
+    ports:
+      - "3100:3100"
+    command:
+      - -config.file=/etc/loki/loki-config.yml
+    volumes:
+      - ./docker/loki/loki-config.yml:/etc/loki/loki-config.yml
+      - ./docker/loki/data:/loki
+    networks:
+      - blitech-net
+
   grafana:
     image: grafana/grafana
     container_name: authorization-grafana
@@ -94,11 +107,13 @@ services:
     environment:
       - GF_SECURITY_ADMIN_PASSWORD=admin  # Senha padrão, altere conforme necessário
       - GF_SECURITY_ADMIN_PASSWORD_IS_SECRET=true
+      - GF_DATE_FORMATS_FULL_DATE=YYYY-MM-DD[T]HH:mm:ss.SSSZ  # Formato ISO-8601 com offset (ex.: 2026-11-18T14:01:34.068-03:00)
     volumes:
       - ./docker/grafana:/var/lib/grafana
       - ./docker/grafana/provisioning:/etc/grafana/provisioning  # Volume de provisionamento
     depends_on:
       - prometheus
+      - loki
     networks:
       - blitech-net
 

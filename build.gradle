@@ -43,6 +43,8 @@ dependencies {
 
 	implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.2.0")
 
+	implementation("com.github.loki4j:loki-logback-appender:1.6.0")
+
 	// CVE-2025-48924
 	implementation("org.apache.commons:commons-lang3:3.18.0")
 

@@ -1,0 +1,21 @@
+apiVersion: 1
+
+datasources:
+  - name: Loki
+    uid: loki
+    type: loki
+    access: proxy
+    url: http://loki:3100
+    editable: true
+    jsonData:
+      maxLines: 1000
+      # Extrai o traceId da mensagem de log e cria um link para o Explore com todos os logs da mesma requisição.
+      # É usado link externo (url do Explore) porque link interno (datasourceUid) apontando para o próprio Loki
+      # gera a query sem o campo "expr" e quebra o editor ("Cannot read properties of undefined (reading 'length')").
+      # Query codificada no link: {app=~".+"} |= "traceId:<traceId>" (últimas 24h)
+      derivedFields:
+        - name: traceId
+          matcherType: regex
+          matcherRegex: 'traceId:\s*([0-9a-fA-F]{16,32})'
+          url: '/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bapp%3D~%5C%22.%2B%5C%22%7D%20%7C%3D%20%5C%22traceId%3A$${__value.raw}%5C%22%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-24h%22%2C%22to%22%3A%22now%22%7D%7D%7D'
+          urlDisplayLabel: 'Ver logs do traceId'
