@@ -1,0 +1,12 @@
+description: Remove uma aplicacao existente e retorna 204
+request:
+  method: DELETE
+  url: /v1/applications/1
+  headers:
+    Authorization: Bearer contract-admin-token
+  matchers:
+    headers:
+      - key: Authorization
+        regex: 'Bearer .+'
+response:
+  status: 204

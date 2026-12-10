@@ -40,7 +40,7 @@ Existem 3 modelos de autenticação:
 ### Docker
 Subir o docker-compose que está na raiz do projeto:
 ```bash
-docker compose up
+docker compose up -d
 ```
 
 ### Variáveis de Ambiente
@@ -58,9 +58,28 @@ Para compilar o projeto, execute o seguinte comando:
 
 ### Executar os Testes
 
-Para executar os testes, utilize o comando:
+Para executar os testes unitários e de repositório, utilize o comando:
 ```bash
 ./gradlew test
+```
+
+### Testes de Contrato
+
+Os testes de contrato utilizam **Spring Cloud Contract** com contratos YAML em `src/contractTest/resources/contracts/` e classes base em `src/contractTest/java/br/com/blitech/authorization/contract/`.
+
+Para executar somente os testes de contrato:
+```bash
+./gradlew contractTest
+```
+
+Para executar todas as verificações (unitários + contrato):
+```bash
+./gradlew check
+```
+
+Para gerar o JAR de stubs WireMock para os consumidores:
+```bash
+./gradlew verifierStubsJar
 ```
 
 ### Executar a Aplicação

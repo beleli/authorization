@@ -1,0 +1,26 @@
+description: Retorna a chave publica JWK de uma aplicacao existente
+request:
+  method: GET
+  url: /.well-known/1/jwks.json
+response:
+  status: 200
+  headers:
+    Content-Type: application/json
+  body:
+    kty: RSA
+    kid: "0"
+    use: sig
+    alg: RS256
+    n: base64url-modulus
+    e: AQAB
+  matchers:
+    body:
+      - path: $.kid
+        type: by_regex
+        predefined: non_blank
+      - path: $.n
+        type: by_regex
+        value: '^[A-Za-z0-9_-]+$'
+      - path: $.e
+        type: by_regex
+        value: '^[A-Za-z0-9_-]+$'

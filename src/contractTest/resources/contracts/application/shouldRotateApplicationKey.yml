@@ -1,0 +1,12 @@
+description: Rotaciona a chave de criptografia de uma aplicacao e retorna 201
+request:
+  method: POST
+  url: /v1/applications/1/keys
+  headers:
+    Authorization: Bearer contract-admin-token
+  matchers:
+    headers:
+      - key: Authorization
+        regex: 'Bearer .+'
+response:
+  status: 201

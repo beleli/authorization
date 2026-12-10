@@ -1,0 +1,23 @@
+description: Retorna uma aplicacao existente pelo id
+request:
+  method: GET
+  url: /v1/applications/1
+  headers:
+    Authorization: Bearer contract-admin-token
+  matchers:
+    headers:
+      - key: Authorization
+        regex: 'Bearer .+'
+response:
+  status: 200
+  headers:
+    Content-Type: application/json
+  body:
+    applicationId: 1
+    name: orders-api
+    user: orders-admin
+  matchers:
+    body:
+      - path: $.applicationId
+        type: by_regex
+        predefined: number

@@ -1,0 +1,23 @@
+description: Lista usuarios de servico de uma aplicacao
+request:
+  method: GET
+  url: /v1/applications/1/users
+  headers:
+    Authorization: Bearer contract-admin-token
+  matchers:
+    headers:
+      - key: Authorization
+        regex: 'Bearer .+'
+response:
+  status: 200
+  headers:
+    Content-Type: application/json
+  body:
+    - serviceUserId: 1
+      name: svc-orders
+      profile: admin
+  matchers:
+    body:
+      - path: $[0].serviceUserId
+        type: by_regex
+        predefined: number

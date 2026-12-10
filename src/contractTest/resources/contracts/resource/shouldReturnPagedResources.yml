@@ -1,0 +1,27 @@
+description: Lista resources paginados
+request:
+  method: GET
+  url: /v1/resources
+  headers:
+    Authorization: Bearer contract-admin-token
+  matchers:
+    headers:
+      - key: Authorization
+        regex: 'Bearer .+'
+response:
+  status: 200
+  headers:
+    Content-Type: application/json
+  body:
+    content:
+      - resourceId: 1
+        name: ORDERS
+    size: 10
+    totalElements: 1
+    totalPages: 1
+    number: 0
+  matchers:
+    body:
+      - path: $.content[0].resourceId
+        type: by_regex
+        predefined: number

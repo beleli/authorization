@@ -1,0 +1,28 @@
+description: Lista aplicacoes paginadas
+request:
+  method: GET
+  url: /v1/applications
+  headers:
+    Authorization: Bearer contract-admin-token
+  matchers:
+    headers:
+      - key: Authorization
+        regex: 'Bearer .+'
+response:
+  status: 200
+  headers:
+    Content-Type: application/json
+  body:
+    content:
+      - applicationId: 1
+        name: orders-api
+        user: orders-admin
+    size: 10
+    totalElements: 1
+    totalPages: 1
+    number: 0
+  matchers:
+    body:
+      - path: $.content[0].applicationId
+        type: by_regex
+        predefined: number

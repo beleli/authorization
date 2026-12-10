@@ -1,0 +1,21 @@
+description: Autentica um usuario de servico com credenciais validas e retorna token JWT
+request:
+  method: POST
+  url: /v1/login/service-user
+  headers:
+    Content-Type: application/json
+  body:
+    application: my-app
+    username: svc-user
+    password: svc-secret
+response:
+  status: 200
+  headers:
+    Content-Type: application/json
+  body:
+    token: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdmMtdXNlciJ9.signature
+  matchers:
+    body:
+      - path: $.token
+        type: by_regex
+        value: '^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$'

@@ -1,0 +1,28 @@
+description: Retorna 404 ao buscar action inexistente
+request:
+  method: GET
+  url: /v1/actions/999
+  headers:
+    Authorization: Bearer contract-admin-token
+  matchers:
+    headers:
+      - key: Authorization
+        regex: 'Bearer .+'
+response:
+  status: 404
+  headers:
+    Content-Type: application/json
+  body:
+    title: Not Found
+    status: 404
+    detail: Action not found
+    instance: /v1/actions/999
+    traceId: 67a37ec622f5fd688db6150bd58b4a26
+  matchers:
+    body:
+      - path: $.detail
+        type: by_regex
+        predefined: non_blank
+      - path: $.traceId
+        type: by_regex
+        predefined: non_blank

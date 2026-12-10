@@ -1,0 +1,32 @@
+description: Cria uma nova aplicacao e retorna 201 com header Location
+request:
+  method: POST
+  url: /v1/applications
+  headers:
+    Content-Type: application/json
+    Authorization: Bearer contract-admin-token
+  matchers:
+    headers:
+      - key: Authorization
+        regex: 'Bearer .+'
+  body:
+    name: billing-api
+    user: billing-admin
+    password: secret123
+response:
+  status: 201
+  headers:
+    Content-Type: application/json
+    Location: http://localhost/v1/applications/2
+  body:
+    applicationId: 2
+    name: billing-api
+    user: billing-admin
+  matchers:
+    headers:
+      - key: Location
+        regex: '.*/v1/applications/\d+$'
+    body:
+      - path: $.applicationId
+        type: by_regex
+        predefined: number

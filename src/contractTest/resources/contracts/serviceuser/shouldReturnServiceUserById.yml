@@ -1,0 +1,23 @@
+description: Retorna um usuario de servico existente pelo id
+request:
+  method: GET
+  url: /v1/applications/1/users/1
+  headers:
+    Authorization: Bearer contract-admin-token
+  matchers:
+    headers:
+      - key: Authorization
+        regex: 'Bearer .+'
+response:
+  status: 200
+  headers:
+    Content-Type: application/json
+  body:
+    serviceUserId: 1
+    name: svc-orders
+    profile: admin
+  matchers:
+    body:
+      - path: $.serviceUserId
+        type: by_regex
+        predefined: number

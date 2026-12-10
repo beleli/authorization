@@ -1,0 +1,32 @@
+description: Cria um usuario de servico e retorna 201 com header Location
+request:
+  method: POST
+  url: /v1/applications/1/users
+  headers:
+    Content-Type: application/json
+    Authorization: Bearer contract-admin-token
+  matchers:
+    headers:
+      - key: Authorization
+        regex: 'Bearer .+'
+  body:
+    name: svc-billing
+    profileId: 1
+    password: secret123
+response:
+  status: 201
+  headers:
+    Content-Type: application/json
+    Location: http://localhost/v1/applications/1/users/2
+  body:
+    serviceUserId: 2
+    name: svc-billing
+    profile: admin
+  matchers:
+    headers:
+      - key: Location
+        regex: '.*/v1/applications/1/users/\d+$'
+    body:
+      - path: $.serviceUserId
+        type: by_regex
+        predefined: number

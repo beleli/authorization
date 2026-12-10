@@ -1,0 +1,40 @@
+description: Retorna 400 com erros de campo quando o payload de login tem campos em branco
+request:
+  method: POST
+  url: /v1/login/application
+  headers:
+    Content-Type: application/json
+  body:
+    application: ""
+    username: ""
+    password: ""
+response:
+  status: 400
+  headers:
+    Content-Type: application/json
+  body:
+    title: Bad Request
+    status: 400
+    detail: Validation Failed
+    instance: /v1/login/application
+    traceId: 67a37ec622f5fd688db6150bd58b4a26
+    errors:
+      - field: username
+        error: must not be blank
+  matchers:
+    body:
+      - path: $.detail
+        type: by_regex
+        predefined: non_blank
+      - path: $.traceId
+        type: by_regex
+        predefined: non_blank
+      - path: $.errors
+        type: by_type
+        minOccurrence: 1
+      - path: $.errors[*].field
+        type: by_regex
+        predefined: non_blank
+      - path: $.errors[*].error
+        type: by_regex
+        predefined: non_blank

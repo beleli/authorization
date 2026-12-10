@@ -1,0 +1,22 @@
+description: Retorna um resource existente pelo id
+request:
+  method: GET
+  url: /v1/resources/1
+  headers:
+    Authorization: Bearer contract-admin-token
+  matchers:
+    headers:
+      - key: Authorization
+        regex: 'Bearer .+'
+response:
+  status: 200
+  headers:
+    Content-Type: application/json
+  body:
+    resourceId: 1
+    name: ORDERS
+  matchers:
+    body:
+      - path: $.resourceId
+        type: by_regex
+        predefined: number

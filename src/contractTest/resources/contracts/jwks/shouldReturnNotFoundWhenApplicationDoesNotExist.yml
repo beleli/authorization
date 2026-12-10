@@ -1,0 +1,22 @@
+description: Retorna 404 ao buscar JWKS de uma aplicacao inexistente
+request:
+  method: GET
+  url: /.well-known/999/jwks.json
+response:
+  status: 404
+  headers:
+    Content-Type: application/json
+  body:
+    title: Not Found
+    status: 404
+    detail: Application not found
+    instance: /.well-known/999/jwks.json
+    traceId: 67a37ec622f5fd688db6150bd58b4a26
+  matchers:
+    body:
+      - path: $.detail
+        type: by_regex
+        predefined: non_blank
+      - path: $.traceId
+        type: by_regex
+        predefined: non_blank

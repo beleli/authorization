@@ -1,0 +1,22 @@
+description: Retorna uma action existente pelo id
+request:
+  method: GET
+  url: /v1/actions/1
+  headers:
+    Authorization: Bearer contract-admin-token
+  matchers:
+    headers:
+      - key: Authorization
+        regex: 'Bearer .+'
+response:
+  status: 200
+  headers:
+    Content-Type: application/json
+  body:
+    actionId: 1
+    name: READ
+  matchers:
+    body:
+      - path: $.actionId
+        type: by_regex
+        predefined: number

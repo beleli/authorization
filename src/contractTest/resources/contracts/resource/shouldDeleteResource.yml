@@ -1,0 +1,12 @@
+description: Remove um resource existente e retorna 204
+request:
+  method: DELETE
+  url: /v1/resources/1
+  headers:
+    Authorization: Bearer contract-admin-token
+  matchers:
+    headers:
+      - key: Authorization
+        regex: 'Bearer .+'
+response:
+  status: 204

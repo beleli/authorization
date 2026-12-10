@@ -1,0 +1,27 @@
+description: Lista actions paginadas
+request:
+  method: GET
+  url: /v1/actions
+  headers:
+    Authorization: Bearer contract-admin-token
+  matchers:
+    headers:
+      - key: Authorization
+        regex: 'Bearer .+'
+response:
+  status: 200
+  headers:
+    Content-Type: application/json
+  body:
+    content:
+      - actionId: 1
+        name: READ
+    size: 10
+    totalElements: 1
+    totalPages: 1
+    number: 0
+  matchers:
+    body:
+      - path: $.content[0].actionId
+        type: by_regex
+        predefined: number

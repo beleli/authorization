@@ -1,0 +1,38 @@
+description: Retorna 400 quando o payload contem propriedade desconhecida
+request:
+  method: POST
+  url: /v1/actions
+  headers:
+    Content-Type: application/json
+    Authorization: Bearer contract-admin-token
+  matchers:
+    headers:
+      - key: Authorization
+        regex: 'Bearer .+'
+  body:
+    name: CREATE
+    unknownField: invalid
+response:
+  status: 400
+  headers:
+    Content-Type: application/json
+  body:
+    title: Bad Request
+    status: 400
+    detail: Failed to read request
+    instance: /v1/actions
+    traceId: 67a37ec622f5fd688db6150bd58b4a26
+    errors:
+      - field: unknownField
+        error: Unrecognized field
+  matchers:
+    body:
+      - path: $.detail
+        type: by_regex
+        predefined: non_blank
+      - path: $.traceId
+        type: by_regex
+        predefined: non_blank
+      - path: $.errors[0].error
+        type: by_regex
+        predefined: non_blank

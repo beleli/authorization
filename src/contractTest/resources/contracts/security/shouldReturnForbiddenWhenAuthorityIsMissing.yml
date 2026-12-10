@@ -1,0 +1,24 @@
+description: Retorna 403 quando token valido nao possui a authority exigida
+request:
+  method: GET
+  url: /v1/actions
+  headers:
+    Authorization: Bearer contract-no-auth-token
+response:
+  status: 403
+  headers:
+    Content-Type: application/json
+  body:
+    title: Forbidden
+    status: 403
+    detail: Access Denied
+    instance: /v1/actions
+    traceId: 67a37ec622f5fd688db6150bd58b4a26
+  matchers:
+    body:
+      - path: $.detail
+        type: by_regex
+        predefined: non_blank
+      - path: $.traceId
+        type: by_regex
+        predefined: non_blank

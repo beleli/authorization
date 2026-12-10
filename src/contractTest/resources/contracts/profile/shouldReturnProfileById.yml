@@ -1,0 +1,28 @@
+description: Retorna um perfil existente pelo id
+request:
+  method: GET
+  url: /v1/applications/1/profiles/1
+  headers:
+    Authorization: Bearer contract-admin-token
+  matchers:
+    headers:
+      - key: Authorization
+        regex: 'Bearer .+'
+response:
+  status: 200
+  headers:
+    Content-Type: application/json
+  body:
+    profileId: 1
+    name: admin
+    resourceActions:
+      - resourceId: 1
+        name: ORDERS
+        actions:
+          - actionId: 1
+            name: READ
+  matchers:
+    body:
+      - path: $.profileId
+        type: by_regex
+        predefined: number

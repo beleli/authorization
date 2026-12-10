@@ -1,0 +1,24 @@
+description: Retorna 401 quando requisicao envia token JWT invalido
+request:
+  method: GET
+  url: /v1/actions
+  headers:
+    Authorization: Bearer invalid-token
+response:
+  status: 401
+  headers:
+    Content-Type: application/json
+  body:
+    title: Unauthorized
+    status: 401
+    detail: Invalid or missing JWT token.
+    instance: /v1/actions
+    traceId: 67a37ec622f5fd688db6150bd58b4a26
+  matchers:
+    body:
+      - path: $.detail
+        type: by_regex
+        predefined: non_blank
+      - path: $.traceId
+        type: by_regex
+        predefined: non_blank
