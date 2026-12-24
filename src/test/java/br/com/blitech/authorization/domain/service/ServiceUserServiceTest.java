@@ -30,6 +30,9 @@ class ServiceUserServiceTest {
     private ApplicationService applicationService;
 
     @Mock
+    private ProfileService profileService;
+
+    @Mock
     private ServiceUserRepository serviceUserRepository;
 
     @Mock
