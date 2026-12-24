@@ -2,7 +2,7 @@ package br.com.blitech.authorization.contract;
 
 import br.com.blitech.authorization.domain.entity.Resource;
 import br.com.blitech.authorization.domain.exception.alreadyexistsexception.ResourceAlreadyExistsException;
-import br.com.blitech.authorization.domain.exception.entitynotfound.ResourceNotFoundException;
+import br.com.blitech.authorization.domain.exception.entitynotfoundexception.ResourceNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;

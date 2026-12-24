@@ -1,7 +1,7 @@
 package br.com.blitech.authorization.contract;
 
 import br.com.blitech.authorization.domain.entity.Application;
-import br.com.blitech.authorization.domain.exception.entitynotfound.ApplicationNotFoundException;
+import br.com.blitech.authorization.domain.exception.entitynotfoundexception.ApplicationNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 
 import static org.mockito.ArgumentMatchers.eq;

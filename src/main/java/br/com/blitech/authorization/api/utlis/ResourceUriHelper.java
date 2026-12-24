@@ -1,7 +1,7 @@
 package br.com.blitech.authorization.api.utlis;
 
 import br.com.blitech.authorization.domain.entity.Application;
-import br.com.blitech.authorization.domain.exception.entitynotfound.ApplicationNotFoundException;
+import br.com.blitech.authorization.domain.exception.entitynotfoundexception.ApplicationNotFoundException;
 import br.com.blitech.authorization.domain.service.ApplicationService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

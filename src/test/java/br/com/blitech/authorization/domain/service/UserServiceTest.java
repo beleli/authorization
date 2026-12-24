@@ -2,8 +2,8 @@ package br.com.blitech.authorization.domain.service;
 
 import br.com.blitech.authorization.domain.entity.Application;
 import br.com.blitech.authorization.domain.entity.ProfileResourceAction;
-import br.com.blitech.authorization.domain.exception.business.UserInvalidPasswordException;
-import br.com.blitech.authorization.domain.exception.entitynotfound.ApplicationNotFoundException;
+import br.com.blitech.authorization.domain.exception.businessexception.UserInvalidPasswordException;
+import br.com.blitech.authorization.domain.exception.entitynotfoundexception.ApplicationNotFoundException;
 import br.com.blitech.authorization.domain.repository.ProfileResourceActionRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -24,9 +24,6 @@ class UserServiceTest {
 
     @Mock
     private DomainService domainService;
-
-    @Mock
-    private ApplicationService applicationService;
 
     @Mock
     private ProfileResourceActionRepository profileResourceActionRepository;

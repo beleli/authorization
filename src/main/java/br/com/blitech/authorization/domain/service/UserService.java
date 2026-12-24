@@ -2,8 +2,8 @@ package br.com.blitech.authorization.domain.service;
 
 import br.com.blitech.authorization.domain.entity.Application;
 import br.com.blitech.authorization.domain.entity.ProfileResourceAction;
-import br.com.blitech.authorization.domain.exception.business.UserInvalidPasswordException;
-import br.com.blitech.authorization.domain.exception.entitynotfound.ApplicationNotFoundException;
+import br.com.blitech.authorization.domain.exception.businessexception.UserInvalidPasswordException;
+import br.com.blitech.authorization.domain.exception.entitynotfoundexception.ApplicationNotFoundException;
 import br.com.blitech.authorization.domain.repository.ProfileResourceActionRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

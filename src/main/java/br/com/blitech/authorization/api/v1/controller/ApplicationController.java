@@ -9,9 +9,9 @@ import br.com.blitech.authorization.api.v1.model.input.ApplicationPasswordInputM
 import br.com.blitech.authorization.api.v1.model.input.ChangePasswordInputModel;
 import br.com.blitech.authorization.api.v1.openapi.ApplicationControllerOpenApi;
 import br.com.blitech.authorization.domain.exception.alreadyexistsexception.ApplicationAlreadyExistsException;
-import br.com.blitech.authorization.domain.exception.business.UserInvalidPasswordException;
-import br.com.blitech.authorization.domain.exception.entityinuse.ApplicationInUseException;
-import br.com.blitech.authorization.domain.exception.entitynotfound.ApplicationNotFoundException;
+import br.com.blitech.authorization.domain.exception.businessexception.UserInvalidPasswordException;
+import br.com.blitech.authorization.domain.exception.entityinuseexception.ApplicationInUseException;
+import br.com.blitech.authorization.domain.exception.entitynotfoundexception.ApplicationNotFoundException;
 import br.com.blitech.authorization.domain.service.ApplicationKeyService;
 import br.com.blitech.authorization.domain.service.ApplicationService;
 import org.jetbrains.annotations.NotNull;

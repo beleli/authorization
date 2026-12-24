@@ -1,4 +1,4 @@
-package br.com.blitech.authorization.domain.exception.entitynotfound;
+package br.com.blitech.authorization.domain.exception.entitynotfoundexception;
 
 import br.com.blitech.authorization.core.message.Messages;
 import br.com.blitech.authorization.domain.exception.EntityNotFoundException;

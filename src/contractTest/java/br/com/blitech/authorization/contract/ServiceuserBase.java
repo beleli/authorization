@@ -3,7 +3,7 @@ package br.com.blitech.authorization.contract;
 import br.com.blitech.authorization.domain.entity.Application;
 import br.com.blitech.authorization.domain.entity.Profile;
 import br.com.blitech.authorization.domain.entity.ServiceUser;
-import br.com.blitech.authorization.domain.exception.entitynotfound.ServiceUserNotFoundException;
+import br.com.blitech.authorization.domain.exception.entitynotfoundexception.ServiceUserNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 
 import java.util.Set;

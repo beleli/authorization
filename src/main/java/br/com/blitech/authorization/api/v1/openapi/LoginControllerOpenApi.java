@@ -3,7 +3,6 @@ package br.com.blitech.authorization.api.v1.openapi;
 import br.com.blitech.authorization.api.v1.model.LoginModel;
 import br.com.blitech.authorization.api.v1.model.input.LoginInputModel;
 import br.com.blitech.authorization.domain.exception.BusinessException;
-import br.com.blitech.authorization.domain.exception.business.UserNotAuthorizedException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.jetbrains.annotations.NotNull;

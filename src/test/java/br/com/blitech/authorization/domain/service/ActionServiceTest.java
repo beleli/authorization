@@ -2,8 +2,8 @@ package br.com.blitech.authorization.domain.service;
 
 import br.com.blitech.authorization.domain.entity.Action;
 import br.com.blitech.authorization.domain.exception.alreadyexistsexception.ActionAlreadyExistsException;
-import br.com.blitech.authorization.domain.exception.entityinuse.ActionInUseException;
-import br.com.blitech.authorization.domain.exception.entitynotfound.ActionNotFoundException;
+import br.com.blitech.authorization.domain.exception.entityinuseexception.ActionInUseException;
+import br.com.blitech.authorization.domain.exception.entitynotfoundexception.ActionNotFoundException;
 import br.com.blitech.authorization.domain.repository.ActionRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

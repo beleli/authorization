@@ -3,7 +3,7 @@ package br.com.blitech.authorization.contract;
 import br.com.blitech.authorization.domain.entity.Application;
 import br.com.blitech.authorization.domain.entity.Profile;
 import br.com.blitech.authorization.domain.entity.ServiceUser;
-import br.com.blitech.authorization.domain.exception.business.UserInvalidPasswordException;
+import br.com.blitech.authorization.domain.exception.businessexception.UserInvalidPasswordException;
 import org.junit.jupiter.api.BeforeEach;
 
 import java.util.Set;

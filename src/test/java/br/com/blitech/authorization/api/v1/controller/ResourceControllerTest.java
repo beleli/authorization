@@ -6,8 +6,8 @@ import br.com.blitech.authorization.api.v1.model.ResourceModel;
 import br.com.blitech.authorization.api.v1.model.input.ResourceInputModel;
 import br.com.blitech.authorization.domain.entity.Resource;
 import br.com.blitech.authorization.domain.exception.alreadyexistsexception.ResourceAlreadyExistsException;
-import br.com.blitech.authorization.domain.exception.entityinuse.ResourceInUseException;
-import br.com.blitech.authorization.domain.exception.entitynotfound.ResourceNotFoundException;
+import br.com.blitech.authorization.domain.exception.entityinuseexception.ResourceInUseException;
+import br.com.blitech.authorization.domain.exception.entitynotfoundexception.ResourceNotFoundException;
 import br.com.blitech.authorization.domain.service.ResourceService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -78,7 +78,7 @@ class ResourceControllerTest {
 
     @Test
     void testInsert() throws ResourceAlreadyExistsException {
-        MockedStatic mockedStatic = mockStatic(ResourceUriHelper.class);
+        MockedStatic<ResourceUriHelper> mockedStatic = mockStatic(ResourceUriHelper.class);
 
         when(resourceService.save(any())).thenReturn(resource);
         when(resourceModelAssembler.toEntity(any())).thenReturn(resource);

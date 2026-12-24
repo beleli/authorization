@@ -2,8 +2,8 @@ package br.com.blitech.authorization.domain.service;
 
 import br.com.blitech.authorization.domain.entity.Resource;
 import br.com.blitech.authorization.domain.exception.alreadyexistsexception.ResourceAlreadyExistsException;
-import br.com.blitech.authorization.domain.exception.entityinuse.ResourceInUseException;
-import br.com.blitech.authorization.domain.exception.entitynotfound.ResourceNotFoundException;
+import br.com.blitech.authorization.domain.exception.entityinuseexception.ResourceInUseException;
+import br.com.blitech.authorization.domain.exception.entitynotfoundexception.ResourceNotFoundException;
 import br.com.blitech.authorization.domain.repository.ResourceRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

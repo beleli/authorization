@@ -5,7 +5,7 @@ import br.com.blitech.authorization.domain.entity.Application;
 import br.com.blitech.authorization.domain.entity.Profile;
 import br.com.blitech.authorization.domain.entity.ProfileResourceAction;
 import br.com.blitech.authorization.domain.entity.Resource;
-import br.com.blitech.authorization.domain.exception.entitynotfound.ProfileNotFoundException;
+import br.com.blitech.authorization.domain.exception.entitynotfoundexception.ProfileNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 
 import java.util.Set;

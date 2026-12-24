@@ -2,9 +2,9 @@ package br.com.blitech.authorization.domain.service;
 
 import br.com.blitech.authorization.domain.entity.*;
 import br.com.blitech.authorization.domain.exception.alreadyexistsexception.ServiceUserAlreadyExistsException;
-import br.com.blitech.authorization.domain.exception.business.UserInvalidPasswordException;
-import br.com.blitech.authorization.domain.exception.entityinuse.ServiceUserInUseException;
-import br.com.blitech.authorization.domain.exception.entitynotfound.*;
+import br.com.blitech.authorization.domain.exception.businessexception.UserInvalidPasswordException;
+import br.com.blitech.authorization.domain.exception.entityinuseexception.ServiceUserInUseException;
+import br.com.blitech.authorization.domain.exception.entitynotfoundexception.*;
 import br.com.blitech.authorization.domain.repository.ServiceUserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -28,9 +28,6 @@ class ServiceUserServiceTest {
 
     @Mock
     private ApplicationService applicationService;
-
-    @Mock
-    private ProfileService profileService;
 
     @Mock
     private ServiceUserRepository serviceUserRepository;
@@ -99,7 +96,7 @@ class ServiceUserServiceTest {
     }
 
     @Test
-    void testDelete() throws ApplicationNotFoundException, ServiceUserNotFoundException, ServiceUserInUseException {
+    void testDelete() throws ApplicationNotFoundException {
         Application application = createExistentApplication();
         ServiceUser serviceUser = createServiceUser();
         serviceUser.setApplication(application);

@@ -6,8 +6,8 @@ import br.com.blitech.authorization.api.v1.model.ActionModel;
 import br.com.blitech.authorization.api.v1.model.input.ActionInputModel;
 import br.com.blitech.authorization.domain.entity.Action;
 import br.com.blitech.authorization.domain.exception.alreadyexistsexception.ActionAlreadyExistsException;
-import br.com.blitech.authorization.domain.exception.entityinuse.ActionInUseException;
-import br.com.blitech.authorization.domain.exception.entitynotfound.ActionNotFoundException;
+import br.com.blitech.authorization.domain.exception.entityinuseexception.ActionInUseException;
+import br.com.blitech.authorization.domain.exception.entitynotfoundexception.ActionNotFoundException;
 import br.com.blitech.authorization.domain.service.ActionService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -78,7 +78,7 @@ class ActionControllerTest {
 
     @Test
     void testInsert() throws ActionAlreadyExistsException {
-        MockedStatic mockedStatic = mockStatic(ResourceUriHelper.class);
+        MockedStatic<ResourceUriHelper> mockedStatic = mockStatic(ResourceUriHelper.class);
 
         when(actionService.save(any())).thenReturn(action);
         when(actionModelAssembler.toEntity(any())).thenReturn(action);

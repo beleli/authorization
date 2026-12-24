@@ -1,4 +1,4 @@
-package br.com.blitech.authorization.domain.exception.business;
+package br.com.blitech.authorization.domain.exception.businessexception;
 
 import br.com.blitech.authorization.core.message.Messages;
 import br.com.blitech.authorization.domain.exception.BusinessException;

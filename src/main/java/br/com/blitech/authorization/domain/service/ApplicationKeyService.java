@@ -2,7 +2,7 @@ package br.com.blitech.authorization.domain.service;
 
 import br.com.blitech.authorization.domain.entity.Application;
 import br.com.blitech.authorization.domain.entity.ApplicationKey;
-import br.com.blitech.authorization.domain.exception.entitynotfound.ApplicationKeyNotFoundException;
+import br.com.blitech.authorization.domain.exception.entitynotfoundexception.ApplicationKeyNotFoundException;
 import br.com.blitech.authorization.domain.repository.ApplicationKeyRepository;
 import io.jsonwebtoken.SignatureAlgorithm;
 import org.jetbrains.annotations.NotNull;

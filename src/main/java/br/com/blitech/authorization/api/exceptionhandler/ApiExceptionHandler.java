@@ -7,7 +7,7 @@ import br.com.blitech.authorization.domain.exception.BusinessException;
 import br.com.blitech.authorization.domain.exception.EntityAlreadyExistsException;
 import br.com.blitech.authorization.domain.exception.EntityInUseException;
 import br.com.blitech.authorization.domain.exception.EntityNotFoundException;
-import br.com.blitech.authorization.domain.exception.business.UserNotAuthorizedException;
+import br.com.blitech.authorization.domain.exception.businessexception.UserNotAuthorizedException;
 import com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException;
 import io.micrometer.tracing.Tracer;
 import jakarta.validation.ConstraintViolationException;

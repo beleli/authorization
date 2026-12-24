@@ -7,11 +7,10 @@ import br.com.blitech.authorization.api.v1.model.input.ApplicationInputModel;
 import br.com.blitech.authorization.api.v1.model.input.ApplicationPasswordInputModel;
 import br.com.blitech.authorization.api.v1.model.input.ChangePasswordInputModel;
 import br.com.blitech.authorization.domain.entity.Application;
-import br.com.blitech.authorization.domain.entity.ApplicationKey;
 import br.com.blitech.authorization.domain.exception.alreadyexistsexception.ApplicationAlreadyExistsException;
-import br.com.blitech.authorization.domain.exception.business.UserInvalidPasswordException;
-import br.com.blitech.authorization.domain.exception.entityinuse.ApplicationInUseException;
-import br.com.blitech.authorization.domain.exception.entitynotfound.ApplicationNotFoundException;
+import br.com.blitech.authorization.domain.exception.businessexception.UserInvalidPasswordException;
+import br.com.blitech.authorization.domain.exception.entityinuseexception.ApplicationInUseException;
+import br.com.blitech.authorization.domain.exception.entitynotfoundexception.ApplicationNotFoundException;
 import br.com.blitech.authorization.domain.service.ApplicationKeyService;
 import br.com.blitech.authorization.domain.service.ApplicationService;
 import org.junit.jupiter.api.BeforeEach;
@@ -89,7 +88,7 @@ class ApplicationControllerTest {
 
     @Test
     void testInsert() throws ApplicationAlreadyExistsException, NoSuchAlgorithmException {
-        MockedStatic mockedStatic = mockStatic(ResourceUriHelper.class);
+        MockedStatic<ResourceUriHelper> mockedStatic = mockStatic(ResourceUriHelper.class);
 
         when(applicationService.save(any())).thenReturn(application);
         when(applicationModelAssembler.toEntity(any())).thenReturn(application);

@@ -6,9 +6,8 @@ import br.com.blitech.authorization.api.v1.model.ProfileModel;
 import br.com.blitech.authorization.api.v1.model.input.ProfileInputModel;
 import br.com.blitech.authorization.domain.entity.Profile;
 import br.com.blitech.authorization.domain.exception.BusinessException;
-import br.com.blitech.authorization.domain.exception.alreadyexistsexception.ProfileAlreadyExistsException;
-import br.com.blitech.authorization.domain.exception.entitynotfound.ApplicationNotFoundException;
-import br.com.blitech.authorization.domain.exception.entitynotfound.ProfileNotFoundException;
+import br.com.blitech.authorization.domain.exception.entitynotfoundexception.ApplicationNotFoundException;
+import br.com.blitech.authorization.domain.exception.entitynotfoundexception.ProfileNotFoundException;
 import br.com.blitech.authorization.domain.service.ProfileService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -77,7 +76,7 @@ class ProfileControllerTest {
     @Test
     @WithMockUser(authorities = "PROFILES.WRITE")
     void testInsert() throws BusinessException {
-        MockedStatic mockedStatic = mockStatic(ResourceUriHelper.class);
+        MockedStatic<ResourceUriHelper> mockedStatic = mockStatic(ResourceUriHelper.class);
 
         when(profileService.save(any())).thenReturn(profile);
         when(profileModelAssembler.toEntity(anyLong(), any())).thenReturn(profile);
